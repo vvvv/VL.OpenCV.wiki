@@ -26,7 +26,7 @@ This means that for a given 3D point in space, the value of x grows towards the 
 
 <p align="center">
 <br/>
-<img src="https://www.e-reading.club/illustrations/143/143437-Any2FbImgLoader3" width="40%" alt="Coordinate system used by DirectX.">
+<img src="/images/Figure2.png" width="40%" alt="Coordinate system used by DirectX.">
 </p>
 <p align="center">
 Figure 2. Coordinate system used by DirectX. (<a href="https://www.e-reading.club/chapter.php/143437/14/Pike_-_DirectX_8_Programming_Tutorial.html">source</a>)
