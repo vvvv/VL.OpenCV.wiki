@@ -224,7 +224,7 @@ Figure 7. VL patch converting values within the Projection matrix into normalize
 </p>
 
 ### Applying Near and Far Perspective
-The resulting matrix is already in normalized space, it is now necessary to apply the desired perspective based on Near and Far values of our virtual camera as specified by DirectX here. 
+The resulting matrix is already in normalized space, it is now necessary to apply the desired perspective based on Near and Far values of our virtual camera as specified by DirectX [here](https://docs.microsoft.com/en-us/windows/desktop/direct3d9/d3dxmatrixperspectivefovlh). 
 
 <p align="center">
 <br/>
