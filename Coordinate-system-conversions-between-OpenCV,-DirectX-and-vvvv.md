@@ -72,7 +72,7 @@ In this stage the 3x3 rotation matrix is combined with the 1x3 translation vecto
 
 <table>
   <tr>
-    <td>r0</td><td>r1</td><td>r2</td>
+    <td>t0</td><td>t1</td><td>t2</td>
   </tr>
 </table>
 
