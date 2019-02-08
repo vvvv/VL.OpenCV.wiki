@@ -26,7 +26,7 @@ This means that for a given 3D point in space, the value of x grows towards the 
 
 <p align="center">
 <br/>
-<img src="/images/Figure2.png" width="18%" alt="Coordinate system used by DirectX.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure2.png" width="18%" alt="Coordinate system used by DirectX.">
 </p>
 <p align="center">
 Figure 2. Coordinate system used by DirectX. (<a href="https://www.e-reading.club/chapter.php/143437/14/Pike_-_DirectX_8_Programming_Tutorial.html">source</a>)
@@ -40,7 +40,7 @@ In order to do this it is necessary to map the coordinate values from their `(-1
 
 <p align="center">
 <br/>
-<img src="/images/Figure3.png" width="50%" alt="VL patch converting DirectX image points to OpenCV image points.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure3.png" width="50%" alt="VL patch converting DirectX image points to OpenCV image points.">
 </p>
 <p align="center">
 Figure 3. VL patch converting DirectX image points to OpenCV image points.
@@ -53,7 +53,7 @@ In order to do this it is necessary to negate or invert the direction of the val
 
 <p align="center">
 <br/>
-<img src="/images/Figure4.png" width="50%" alt="VL patch converting DirectX object points to OpenCV object points.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure4.png" width="50%" alt="VL patch converting DirectX object points to OpenCV object points.">
 </p>
 <p align="center">
 Figure 4. VL patch converting DirectX object points to OpenCV object points.
@@ -191,7 +191,7 @@ In order to prepare an OpenCV space View transformation matrix to be used in Dir
 
 <p align="center">
 <br/>
-<img src="/images/Figure13.png" width="30%" alt="VL patch converting an OpenCV space View matrix to a DirectX space View matrix.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure13.png" width="30%" alt="VL patch converting an OpenCV space View matrix to a DirectX space View matrix.">
 </p>
 <p align="center">
 Figure 13. VL patch converting an OpenCV space View matrix to a DirectX space View matrix.
@@ -205,7 +205,7 @@ In this step the OpenCV space Projection matrix contains information laid out in
 
 <p align="center">
 <br/>
-<img src="/images/Figure14.png" width="65%" alt="VL patch converting values from pixel space to normalized space.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure14.png" width="65%" alt="VL patch converting values from pixel space to normalized space.">
 </p>
 <p align="center">
 Figure 14. VL patch converting values from pixel space to normalized space.
@@ -215,7 +215,7 @@ The matrix resulting from the process in Figure 14 can now be multiplied against
 
 <p align="center">
 <br/>
-<img src="/images/Figure15.png" width="40%" alt="VL patch converting values within the Projection matrix into normalized values.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure15.png" width="40%" alt="VL patch converting values within the Projection matrix into normalized values.">
 </p>
 <p align="center">
 Figure 15. VL patch converting values within the Projection matrix into normalized values.
@@ -226,7 +226,7 @@ The resulting matrix is already in normalized space, it is now necessary to appl
 
 <p align="center">
 <br/>
-<img src="/images/Figure16.png" width="50%" alt="DirectX Near and Far transformation matrix specification. zf = far, zn = near.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure16.png" width="50%" alt="DirectX Near and Far transformation matrix specification. zf = far, zn = near.">
 </p>
 <p align="center">
 Figure 16. DirectX Near and Far transformation matrix specification. zf = far, zn = near.
@@ -236,7 +236,7 @@ This is one way of achieving this effect in VL:
 
 <p align="center">
 <br/>
-<img src="/images/Figure17png" width="50%" alt="Applying DirectX Near and Far to the Projection transformation matrix.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure17png" width="50%" alt="Applying DirectX Near and Far to the Projection transformation matrix.">
 </p>
 <p align="center">
 Figure 17. Applying DirectX Near and Far to the Projection transformation matrix.
@@ -276,7 +276,7 @@ These last few steps can be seen in this VL implementation:
 
 <p align="center">
 <br/>
-<img src="/images/Figure18.png" width="50%" alt="Converting a DirectX Projection Transformation matrix to vvvv’s Projection space.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure18.png" width="50%" alt="Converting a DirectX Projection Transformation matrix to vvvv’s Projection space.">
 </p>
 <p align="center">
 Figure 18. Converting a DirectX Projection Transformation matrix to vvvv’s Projection space.
@@ -286,7 +286,7 @@ This is what the complete process looks like using the operations described abov
 
 <p align="center">
 <br/>
-<img src="/images/Figure19.png" width="50%" alt="VL patch converting an OpenCV space Projection matrix to a vvvv Projection matrix.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure19.png" width="50%" alt="VL patch converting an OpenCV space Projection matrix to a vvvv Projection matrix.">
 </p>
 <p align="center">
 Figure 19. VL patch converting an OpenCV space Projection matrix to a vvvv Projection matrix.
