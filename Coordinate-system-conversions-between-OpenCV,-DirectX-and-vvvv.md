@@ -16,7 +16,7 @@ It is also important to note that in OpenCV when dealing with 2D images, the uni
 <img src="https://i.stack.imgur.com/4iFEV.png" width="40%" alt="Coordinate system used by OpenCV">
 </p>
 <p align="center">
-Figure 1. Coordinate system used by OpenCV.
+Figure 1. Coordinate system used by OpenCV. (<a href="https://i.stack.imgur.com/4iFEV.png">source</a>)
 </p>
 
 ## DirectX
@@ -29,7 +29,7 @@ This means that for a given 3D point in space, the value of x grows towards the 
 <img src="https://www.e-reading.club/illustrations/143/143437-Any2FbImgLoader3" width="40%" alt="Coordinate system used by DirectX.">
 </p>
 <p align="center">
-Figure 2. Coordinate system used by DirectX.
+Figure 2. Coordinate system used by DirectX. (<a href="https://www.e-reading.club/chapter.php/143437/14/Pike_-_DirectX_8_Programming_Tutorial.html">source</a>)
 </p>
 ![](https://www.e-reading.club/illustrations/143/143437-Any2FbImgLoader3)
 # Point Conversions
