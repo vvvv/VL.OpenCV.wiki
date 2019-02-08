@@ -194,7 +194,7 @@ In order to prepare an OpenCV space View transformation matrix to be used in Dir
 <img src="/vvvv/VL.OpenCV/wiki/images/Figure13.png" width="30%" alt="VL patch converting an OpenCV space View matrix to a DirectX space View matrix.">
 </p>
 <p align="center">
-Figure 13. VL patch converting an OpenCV space View matrix to a DirectX space View matrix.
+Figure 5. VL patch converting an OpenCV space View matrix to a DirectX space View matrix.
 </p>
 
 ## Converting a Projection transformation matrix from OpenCV space to DirectX Space
@@ -208,17 +208,17 @@ In this step the OpenCV space Projection matrix contains information laid out in
 <img src="/vvvv/VL.OpenCV/wiki/images/Figure14.png" width="65%" alt="VL patch converting values from pixel space to normalized space.">
 </p>
 <p align="center">
-Figure 14. VL patch converting values from pixel space to normalized space.
+Figure 6. VL patch converting values from pixel space to normalized space.
 </p>
 
-The matrix resulting from the process in Figure 14 can now be multiplied against our original Projection matrix to map the values to or desired normalized space like so:
+The matrix resulting from the process in Figure 6 can now be multiplied against our original Projection matrix to map the values to or desired normalized space like so:
 
 <p align="center">
 <br/>
 <img src="/vvvv/VL.OpenCV/wiki/images/Figure15.png" width="40%" alt="VL patch converting values within the Projection matrix into normalized values.">
 </p>
 <p align="center">
-Figure 15. VL patch converting values within the Projection matrix into normalized values.
+Figure 7. VL patch converting values within the Projection matrix into normalized values.
 </p>
 
 ### Applying Near and Far Perspective
@@ -229,7 +229,7 @@ The resulting matrix is already in normalized space, it is now necessary to appl
 <img src="/vvvv/VL.OpenCV/wiki/images/Figure16.png" width="50%" alt="DirectX Near and Far transformation matrix specification. zf = far, zn = near.">
 </p>
 <p align="center">
-Figure 16. DirectX Near and Far transformation matrix specification. zf = far, zn = near.
+Figure 8. DirectX Near and Far transformation matrix specification. zf = far, zn = near.
 </p>
 
 This is one way of achieving this effect in VL:
@@ -239,7 +239,7 @@ This is one way of achieving this effect in VL:
 <img src="/vvvv/VL.OpenCV/wiki/images/Figure17.png" width="50%" alt="Applying DirectX Near and Far to the Projection transformation matrix.">
 </p>
 <p align="center">
-Figure 17. Applying DirectX Near and Far to the Projection transformation matrix.
+Figure 9. Applying DirectX Near and Far to the Projection transformation matrix.
 </p>
 
 ## Converting a Projection transformation matrix from DirectX space to vvvv Projection Space
@@ -279,7 +279,7 @@ These last few steps can be seen in this VL implementation:
 <img src="/vvvv/VL.OpenCV/wiki/images/Figure18.png" width="50%" alt="Converting a DirectX Projection Transformation matrix to vvvv’s Projection space.">
 </p>
 <p align="center">
-Figure 18. Converting a DirectX Projection Transformation matrix to vvvv’s Projection space.
+Figure 10. Converting a DirectX Projection Transformation matrix to vvvv’s Projection space.
 </p>
 
 This is what the complete process looks like using the operations described above in VL:
@@ -289,5 +289,5 @@ This is what the complete process looks like using the operations described abov
 <img src="/vvvv/VL.OpenCV/wiki/images/Figure19.png" width="50%" alt="VL patch converting an OpenCV space Projection matrix to a vvvv Projection matrix.">
 </p>
 <p align="center">
-Figure 19. VL patch converting an OpenCV space Projection matrix to a vvvv Projection matrix.
+Figure 11. VL patch converting an OpenCV space Projection matrix to a vvvv Projection matrix.
 </p>
