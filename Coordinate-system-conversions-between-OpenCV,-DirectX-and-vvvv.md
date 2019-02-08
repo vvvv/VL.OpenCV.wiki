@@ -53,7 +53,7 @@ In order to do this it is necessary to negate or invert the direction of the val
 
 <p align="center">
 <br/>
-<img src="/vvvv/VL.OpenCV/wiki/images/Figure4.png" width="50%" alt="VL patch converting DirectX object points to OpenCV object points.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure4.png" width="40%" alt="VL patch converting DirectX object points to OpenCV object points.">
 </p>
 <p align="center">
 Figure 4. VL patch converting DirectX object points to OpenCV object points.
@@ -236,7 +236,7 @@ This is one way of achieving this effect in VL:
 
 <p align="center">
 <br/>
-<img src="/vvvv/VL.OpenCV/wiki/images/Figure17png" width="50%" alt="Applying DirectX Near and Far to the Projection transformation matrix.">
+<img src="/vvvv/VL.OpenCV/wiki/images/Figure17.png" width="50%" alt="Applying DirectX Near and Far to the Projection transformation matrix.">
 </p>
 <p align="center">
 Figure 17. Applying DirectX Near and Far to the Projection transformation matrix.
