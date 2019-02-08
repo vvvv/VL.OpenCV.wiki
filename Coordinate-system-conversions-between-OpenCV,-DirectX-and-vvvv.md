@@ -261,7 +261,7 @@ x: -1 to 1<br/>
 y: -1 to 1<br/>
 z: -1 to 1<br/>
 
-This one unit difference in the negative direction of the _z_ axis is, what needs to be compensated for.
+This one unit difference in the negative direction of the _z_ axis is what needs to be compensated for.
 
 ### Correcting Projection space for vvvv
 Some special steps are needed in order to convert the DirectX space Projection transformation matrix to be compliant with vvvv’s Projection space. First a scale on the _z_ dimension needs to happen, the current _z_ values need to scale to cover twice their original range, this can be achieved by scaling the matrix using the vector `(1, 1, 2)`. 
