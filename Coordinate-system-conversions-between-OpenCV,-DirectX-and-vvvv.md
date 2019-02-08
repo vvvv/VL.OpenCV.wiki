@@ -128,7 +128,9 @@ At this stage the matrix is ready for its final modification, the introduction o
 Some OpenCV operations such as CalibrateCamera return intrinsics information, also referred to as the camera matrix and distortion coefficients. In order to construct a Projection transformation 4x4 matrix using this information several steps are required.
 
 ### Combining the camera matrix with an empty translation vector
-In this step the 3x3 camera matrix is combined with a 1x3 empty translation vector with the values `(0, 0, 0)` to create a 4x3 matrix. Assuming the translation vector has the following form:
+In this step the 3x3 camera matrix is combined with a 1x3 empty translation vector with the values `(0, 0, 0)` to create a 4x3 matrix. 
+
+Assuming the translation vector has the following form:
 
 <table>
   </tr>
