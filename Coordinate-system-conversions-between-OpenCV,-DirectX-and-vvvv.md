@@ -49,7 +49,7 @@ Figure 3. VL patch converting DirectX image points to OpenCV image points.
 ## Converting 3D points from DirectX to OpenCV
 When passing object (3D) coordinates from DirectX as arguments for OpenCV operations it is important to convert them from DirectX’s left-handed coordinate space into a right-handed space as expected by OpenCV. 
 
-In order to do this it is necessary to negate or invert the direction of the value of y for all 3D positions as shown below.
+In order to do this it is necessary to negate or invert the direction of the value of _y_ for all 3D positions as shown below.
 
 <p align="center">
 <br/>
@@ -189,7 +189,7 @@ At this stage the matrix is ready for its final modification, the introduction o
 
 # Transformation matrix conversions
 ## Converting a View transformation matrix from OpenCV space to DirectX space
-In order to prepare an OpenCV space View transformation matrix to be used in DirectX space it must be scaled against a vector of `(1, -1, 1)`, this inverts the direction of the y dimension inside the matrix.
+In order to prepare an OpenCV space View transformation matrix to be used in DirectX space it must be scaled against a vector of `(1, -1, 1)`, this inverts the direction of the _y_ dimension inside the matrix.
 
 <p align="center">
 <br/>
@@ -272,7 +272,7 @@ x: -1 to 1<br/>
 y: -1 to 1<br/>
 z: 0 to 2<br/>
 
-This is already correct in scale, but the z range needs one final adjustment, its values need to range from -1 to 1, not from 0 to 2, thus a translation of `(0, 0, -1)` is necessary to achieve the final result.
+This is already correct in scale, but the _z_ range needs one final adjustment, its values need to range from -1 to 1, not from 0 to 2, thus a translation of `(0, 0, -1)` is necessary to achieve the final result.
 These last few steps can be seen in this VL implementation:
 
 
