@@ -26,29 +26,38 @@ This means that for a given 3D point in space, the value of x grows towards the 
 
 <p align="center">
 <br/>
-<img src="/images/Figure2.png" width="40%" alt="Coordinate system used by DirectX.">
+<img src="../images/Figure2.png" width="18%" alt="Coordinate system used by DirectX.">
 </p>
 <p align="center">
 Figure 2. Coordinate system used by DirectX. (<a href="https://www.e-reading.club/chapter.php/143437/14/Pike_-_DirectX_8_Programming_Tutorial.html">source</a>)
 </p>
-![](https://www.e-reading.club/illustrations/143/143437-Any2FbImgLoader3)
+
 # Point Conversions
 ## Converting 2D points from DirectX to OpenCV
 When passing image coordinates from DirectX as arguments for OpenCV operations it is important to convert the values coming from DirectX’s projection space into a 2D pixel space. 
 
 In order to do this it is necessary to map the coordinate values from their `(-1, 1)` (top-left corner in DirectX) to `(1, -1)` (bottom-right corner in DirectX) range into a `(0, 0)` to `(imageWidth, imageHeight)` range as shown below.
 
-
+<p align="center">
+<br/>
+<img src="../images/Figure3.png" width="50%" alt="VL patch converting DirectX image points to OpenCV image points.">
+</p>
+<p align="center">
 Figure 3. VL patch converting DirectX image points to OpenCV image points.
+</p>
 
 ## Converting 3D points from DirectX to OpenCV
 When passing object (3D) coordinates from DirectX as arguments for OpenCV operations it is important to convert them from DirectX’s left-handed coordinate space into a right-handed space as expected by OpenCV. 
 
 In order to do this it is necessary to negate or invert the direction of the value of y for all 3D positions as shown below.
 
-
+<p align="center">
+<br/>
+<img src="../images/Figure4.png" width="50%" alt="VL patch converting DirectX object points to OpenCV object points.">
+</p>
+<p align="center">
 Figure 4. VL patch converting DirectX object points to OpenCV object points.
-
+</p>
 
 # Generating transformation matrices
 ## Generating a View transformation matrix using OpenCV’s extrinsics
@@ -180,8 +189,13 @@ At this stage the matrix is ready for its final modification, the introduction o
 ## Converting a View transformation matrix from OpenCV space to DirectX space
 In order to prepare an OpenCV space View transformation matrix to be used in DirectX space it must be scaled against a vector of `(1, -1, 1)`, this inverts the direction of the y dimension inside the matrix.
 
-
+<p align="center">
+<br/>
+<img src="../images/Figure13.png" width="30%" alt="VL patch converting an OpenCV space View matrix to a DirectX space View matrix.">
+</p>
+<p align="center">
 Figure 13. VL patch converting an OpenCV space View matrix to a DirectX space View matrix.
+</p>
 
 ## Converting a Projection transformation matrix from OpenCV space to DirectX Space
 In order to prepare an OpenCV space Projection transformation matrix to be used in DirectX a few steps are needed:
@@ -189,23 +203,44 @@ In order to prepare an OpenCV space Projection transformation matrix to be used 
 ### Transforming the matrix from pixel space to DirectX projection space
 In this step the OpenCV space Projection matrix contains information laid out in pixel space (see Converting 2D points from DirectX to OpenCV) where the coordinates range from `(0, 0)` to `(imageWidth, imageHeight)`. The resulting matrix must contain equivalent information but the range must be mapped to a normalized space of `(-1, 1)` to `(1, -1)`. This step can be achieved in a number of ways, the following is one particular implementation:
 
+<p align="center">
+<br/>
+<img src="../images/Figure14.png" width="65%" alt="VL patch converting values from pixel space to normalized space.">
+</p>
+<p align="center">
 Figure 14. VL patch converting values from pixel space to normalized space.
+</p>
 
 The matrix resulting from the process in Figure 14 can now be multiplied against our original Projection matrix to map the values to or desired normalized space like so:
 
-
+<p align="center">
+<br/>
+<img src="../images/Figure15.png" width="40%" alt="VL patch converting values within the Projection matrix into normalized values.">
+</p>
+<p align="center">
 Figure 15. VL patch converting values within the Projection matrix into normalized values.
+</p>
 
 ### Applying Near and Far Perspective
 The resulting matrix is already in normalized space, it is now necessary to apply the desired perspective based on Near and Far values of our virtual camera as specified by DirectX here. 
 
-
+<p align="center">
+<br/>
+<img src="../images/Figure16.png" width="50%" alt="DirectX Near and Far transformation matrix specification. zf = far, zn = near.">
+</p>
+<p align="center">
 Figure 16. DirectX Near and Far transformation matrix specification. zf = far, zn = near.
+</p>
 
 This is one way of achieving this effect in VL:
 
-
+<p align="center">
+<br/>
+<img src="../images/Figure17png" width="50%" alt="Applying DirectX Near and Far to the Projection transformation matrix.">
+</p>
+<p align="center">
 Figure 17. Applying DirectX Near and Far to the Projection transformation matrix.
+</p>
 
 ## Converting a Projection transformation matrix from DirectX space to vvvv Projection Space
 Although vvvv relies on DirectX and its left-handed coordinate system to do its 2D and 3D rendering, there is one special aspect about the projection space in vvvv:
@@ -239,10 +274,20 @@ This is already correct in scale, but the z range needs one final adjustment, it
 These last few steps can be seen in this VL implementation:
 
 
-
+<p align="center">
+<br/>
+<img src="../images/Figure18.png" width="50%" alt="Converting a DirectX Projection Transformation matrix to vvvv’s Projection space.">
+</p>
+<p align="center">
 Figure 18. Converting a DirectX Projection Transformation matrix to vvvv’s Projection space.
+</p>
 
 This is what the complete process looks like using the operations described above in VL:
 
-
+<p align="center">
+<br/>
+<img src="../images/Figure19.png" width="50%" alt="VL patch converting an OpenCV space Projection matrix to a vvvv Projection matrix.">
+</p>
+<p align="center">
 Figure 19. VL patch converting an OpenCV space Projection matrix to a vvvv Projection matrix.
+</p>
