@@ -1,13 +1,13 @@
 # Coordinate Systems
 ## OpenCV 
-OpenCV is often dealing with two dimensional images which are represented by matrices of pixels, where the first pixel is the one located at the top left of the image and is referred to using the coordinate `(0, 0)` `(x=0, y=0)`. Every subsequent pixel has a coordinate `(x, y)` where the value of x symbolizes the horizontal position of the pixel and y symbolizes the vertical position of the pixel. For any image we can define a coordinate system which contains all of its pixels ranging from `(0, 0)` to `(imageWidth, imageHeight)`.
+OpenCV is often dealing with two dimensional images which are represented by matrices of pixels, where the first pixel is the one located at the top left of the image and is referred to using the coordinate `(0, 0)` `(x=0, y=0)`. Every subsequent pixel has a coordinate `(x, y)` where the value of _x_ symbolizes the horizontal position of the pixel and _y_ symbolizes the vertical position of the pixel. For any image we can define a coordinate system which contains all of its pixels ranging from `(0, 0)` to `(imageWidth, imageHeight)`.
 
-In this 2D coordinate system, the x or horizontal dimension increases in value towards the right. In the case of the y or vertical dimension the value increases towards the bottom.
+In this 2D coordinate system, the _x_ or horizontal dimension increases in value towards the right. In the case of the _y_ or vertical dimension the value increases towards the bottom.
 
-In some scenarios it is also necessary to describe three-dimensional objects in OpenCV, such as when you are calibrating a camera or projector, or when you need to estimate the 3D position and orientation of an object within an image. For these cases a third dimension z is introduced into the mix, allowing any point in a three-dimensional space to have a coordinate of `(x, y, z)`. 
+In some scenarios it is also necessary to describe three-dimensional objects in OpenCV, such as when you are calibrating a camera or projector, or when you need to estimate the 3D position and orientation of an object within an image. For these cases a third dimension _z_ is introduced into the mix, allowing any point in a three-dimensional space to have a coordinate of `(x, y, z)`. 
 
-In the case of OpenCV, the z dimension increases away form the viewer’s eye.
-The combination of these three dimensions and the direction in which they increase and decrease value makes OpenCV’s coordinate system a right-handed coordinate system (x grows towards the right, y grows towards the bottom and z grows away from the viewer’s eye).
+In the case of OpenCV, the _z_ dimension increases away form the viewer’s eye.
+The combination of these three dimensions and the direction in which they increase and decrease value makes OpenCV’s coordinate system a _right-handed coordinate system_ (_x_ grows towards the right, _y_ grows towards the bottom and _z_ grows away from the viewer’s eye).
 
 It is also important to note that in OpenCV when dealing with 2D images, the units are almost always in pixels.
 
@@ -20,9 +20,9 @@ Figure 1. Coordinate system used by OpenCV. (<a href="https://i.stack.imgur.com/
 </p>
 
 ## DirectX
-In contrast to OpenCV’s coordinate system, DirectX changes one major component. The vertical or y axis grows in value in the opposite direction of OpenCV’s coordinate system.
+In contrast to OpenCV’s coordinate system, DirectX changes one major component. The vertical or _y_ axis grows in value in the opposite direction of OpenCV’s coordinate system.
 
-This means that for a given 3D point in space, the value of x grows towards the right, the value of y grows towards the top, and the value of z grows away from the viewer’s eye. This is also known as a left-handed coordinate system. Note that only the direction in which y grows has changed while x and z behave in the same way as OpenCV.
+This means that for a given 3D point in space, the value of _x_ grows towards the right, the value of _y_ grows towards the top, and the value of _z_ grows away from the viewer’s eye. This is also known as a _left-handed coordinate system_. Note that only the direction in which _y_ grows has changed while _x_ and _z_ behave in the same way as OpenCV.
 
 <p align="center">
 <br/>
@@ -61,7 +61,7 @@ Figure 4. VL patch converting DirectX object points to OpenCV object points.
 
 # Generating transformation matrices
 ## Generating a View transformation matrix using OpenCV’s extrinsics
-Some OpenCV operations such as CalibrateCamera return extrinsics information, also referred to as the rotation and translation vectors. In order to construct a View transformation 4x4 matrix using this information, several steps are required.
+Some OpenCV operations such as CalibrateCamera return _extrinsics information_, also referred to as the _rotation and translation vectors_. In order to construct a View transformation 4x4 matrix using this information, several steps are required.
 
 ### Using Rodrigues to convert the rotation vector into a rotation matrix
 OpenCV’s Rodrigues function serves the purpose of converting a 1x3 rotation vector into a 3x3 rotation matrix and vice versa. Feeding this function the rotation vector obtained from OpenCV’s CalibrateCamera function will output a 3x3 rotation matrix which will be used later on to construct the desired 4x4 View Transformation matrix.
@@ -125,7 +125,7 @@ At this stage the matrix is ready for its final modification, the introduction o
 </table>
 
 ## Generating a Projection transformation matrix using OpenCV’s intrinsics
-Some OpenCV operations such as CalibrateCamera return intrinsics information, also referred to as the camera matrix and distortion coefficients. In order to construct a Projection transformation 4x4 matrix using this information several steps are required.
+Some OpenCV operations such as CalibrateCamera return _intrinsics information_, also referred to as the _camera matrix and distortion coefficients_. In order to construct a Projection transformation 4x4 matrix using this information several steps are required.
 
 ### Combining the camera matrix with an empty translation vector
 In this step the 3x3 camera matrix is combined with a 1x3 empty translation vector with the values `(0, 0, 0)` to create a 4x3 matrix. 
@@ -231,7 +231,7 @@ The resulting matrix is already in normalized space, it is now necessary to appl
 <img src="/vvvv/VL.OpenCV/wiki/images/Figure16.png" width="50%" alt="DirectX Near and Far transformation matrix specification. zf = far, zn = near.">
 </p>
 <p align="center">
-Figure 8. DirectX Near and Far transformation matrix specification. zf = far, zn = near.
+Figure 8. DirectX Near and Far transformation matrix specification. _zf_ = far, _zn_ = near.
 </p>
 
 This is one way of achieving this effect in VL:
@@ -261,10 +261,10 @@ x: -1 to 1<br/>
 y: -1 to 1<br/>
 z: -1 to 1<br/>
 
-This one unit difference in the negative direction of the z axis is, what needs to be compensated for.
+This one unit difference in the negative direction of the _z_ axis is, what needs to be compensated for.
 
 ### Correcting Projection space for vvvv
-Some special steps are needed in order to convert the DirectX space Projection transformation matrix to be compliant with vvvv’s Projection space. First a scale on the z dimension needs to happen, the current z values need to scale to cover twice their original range, this can be achieved by scaling the matrix using the vector `(1, 1, 2)`. 
+Some special steps are needed in order to convert the DirectX space Projection transformation matrix to be compliant with vvvv’s Projection space. First a scale on the _z_ dimension needs to happen, the current _z_ values need to scale to cover twice their original range, this can be achieved by scaling the matrix using the vector `(1, 1, 2)`. 
 
 At this point the resulting range is:
 
