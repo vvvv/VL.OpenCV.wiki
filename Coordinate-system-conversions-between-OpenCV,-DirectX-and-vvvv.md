@@ -124,6 +124,22 @@ At this stage the matrix is ready for its final modification, the introduction o
   </tr>
 </table>
 
+Note that it is important to keep in mind the matrix notation used by your target environment. For example the matrix notation used in DirectX is different from that used in OpenCV and thus requires the 3x3 rotation matrix to be transposed before it is inserted in the final 4x4 matrix. The resut of such a process is shown below.
+
+<table>
+  <tr>
+    <td>r0</td><td>r3</td><td>r6</td><td>0</td>
+  </tr>
+  <tr>
+    <td>r1</td><td>r4</td><td>r7</td><td>0</td>
+  </tr>
+  <tr>
+    <td>r2</td><td>r5</td><td>r8</td><td>0</td>
+  </tr>
+    <td>t0</td><td>t1</td><td>t2</td><td>1</td>
+  </tr>
+</table>
+
 ## Generating a Projection transformation matrix using OpenCV’s intrinsics
 Some OpenCV operations such as CalibrateCamera return _intrinsics information_, also referred to as the _camera matrix and distortion coefficients_. In order to construct a Projection transformation 4x4 matrix using this information several steps are required.
 
@@ -187,6 +203,23 @@ At this stage the matrix is ready for its final modification, the introduction o
   </tr>
 </table>
 
+Note that it is important to keep in mind the matrix notation used by your target environment. For example the matrix notation used in DirectX is different from that used in OpenCV and thus requires the 3x3 camera matrix to be transposed before it is inserted in the final 4x4 matrix. The resut of such a process is shown below.
+
+<table>
+  <tr>
+    <td>cm0</td><td>cm3</td><td>cm6</td><td>0</td>
+  </tr>
+  <tr>
+    <td>cm1</td><td>cm4</td><td>cm7</td><td>0</td>
+  </tr>
+  <tr>
+    <td>cm2</td><td>cm5</td><td>cm8</td><td>1</td>
+  </tr>
+  </tr>
+    <td>t0</td><td>t1</td><td>t2</td><td>0</td>
+  </tr>
+</table>
+
 # Transformation matrix conversions
 ## Converting a View transformation matrix from OpenCV space to DirectX space
 In order to prepare an OpenCV space View transformation matrix to be used in DirectX space it must be scaled against a vector of `(1, -1, 1)`, this inverts the direction of the _y_ dimension inside the matrix.
@@ -213,7 +246,7 @@ In this step the OpenCV space Projection matrix contains information laid out in
 Figure 6. VL patch converting values from pixel space to normalized space.
 </p>
 
-The matrix resulting from the process in Figure 6 can now be multiplied against our original Projection matrix to map the values to or desired normalized space like so:
+The matrix resulting from the process in Figure 6 can now be multiplied against our original Projection matrix to map the values to our desired normalized space like so:
 
 <p align="center">
 <br/>
