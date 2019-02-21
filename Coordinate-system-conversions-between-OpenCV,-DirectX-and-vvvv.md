@@ -64,10 +64,10 @@ Figure 4. VL patch converting DirectX object points to OpenCV object points.
 Some OpenCV operations such as CalibrateCamera return _extrinsics information_, also referred to as the _rotation and translation vectors_. In order to construct a View transformation 4x4 matrix using this information, several steps are required.
 
 ### Using Rodrigues to convert the rotation vector into a rotation matrix
-OpenCV’s Rodrigues function serves the purpose of converting a 1x3 rotation vector into a 3x3 rotation matrix and vice versa. Feeding this function the rotation vector obtained from OpenCV’s CalibrateCamera function will output a 3x3 rotation matrix which will be used later on to construct the desired 4x4 View Transformation matrix. Note that due to OpenCV's matrix notation, this 3x3 matrix needs to be transposed before using it in DirectX.
+OpenCV’s Rodrigues function serves the purpose of converting a 1x3 rotation vector into a 3x3 rotation matrix and vice versa. Feeding this function the rotation vector obtained from OpenCV’s CalibrateCamera function will output a 3x3 rotation matrix which will be used later on to construct the desired 4x4 View Transformation matrix.
 
 ### Combining the rotation matrix with the translation vector
-In this stage the 3x3 rotation matrix is transposed and combined with the 1x3 translation vector to create a 4x3 matrix. Assuming the translation vector has the following form:
+In this stage the 3x3 rotation matrix is combined with the 1x3 translation vector to create a 4x3 matrix. Assuming the translation vector has the following form:
 
 
 <table>
@@ -95,13 +95,13 @@ Then the resulting 4x3 matrix will look like so:
 
 <table>
   <tr>
-    <td>r0</td><td>r3</td><td>r6</td>
+    <td>r0</td><td>r1</td><td>r2</td>
   </tr>
   <tr>
-    <td>r1</td><td>r4</td><td>r7</td>
+    <td>r3</td><td>r4</td><td>r5</td>
   </tr>
   <tr>
-    <td>r2</td><td>r5</td><td>r8</td>
+    <td>r6</td><td>r7</td><td>r8</td>
   </tr>
     <td>t0</td><td>t1</td><td>t2</td>
   </tr>
@@ -112,23 +112,23 @@ At this stage the matrix is ready for its final modification, the introduction o
 
 <table>
   <tr>
-    <td>r0</td><td>r3</td><td>r6</td><td>0</td>
+    <td>r0</td><td>r1</td><td>r2</td><td>0</td>
   </tr>
   <tr>
-    <td>r1</td><td>r4</td><td>r7</td><td>0</td>
+    <td>r3</td><td>r4</td><td>r5</td><td>0</td>
   </tr>
   <tr>
-    <td>r2</td><td>r5</td><td>r8</td><td>0</td>
+    <td>r6</td><td>r7</td><td>r8</td><td>0</td>
   </tr>
     <td>t0</td><td>t1</td><td>t2</td><td>1</td>
   </tr>
 </table>
 
 ## Generating a Projection transformation matrix using OpenCV’s intrinsics
-Some OpenCV operations such as CalibrateCamera return _intrinsics information_, also referred to as the _camera matrix and distortion coefficients_. In order to construct a Projection transformation 4x4 matrix using this information several steps are required. Note that due to OpenCV's matrix notation, this 3x3 camera matrix needs to be transposed before using it in DirectX.
+Some OpenCV operations such as CalibrateCamera return _intrinsics information_, also referred to as the _camera matrix and distortion coefficients_. In order to construct a Projection transformation 4x4 matrix using this information several steps are required.
 
 ### Combining the camera matrix with an empty translation vector
-In this step the 3x3 camera matrix is transposed and combined with a 1x3 empty translation vector with the values `(0, 0, 0)` to create a 4x3 matrix. 
+In this step the 3x3 camera matrix is combined with a 1x3 empty translation vector with the values `(0, 0, 0)` to create a 4x3 matrix. 
 
 Assuming the translation vector has the following form:
 
@@ -156,13 +156,13 @@ Then the resulting 4x3 matrix will look like so:
  
 <table>
   <tr>
-    <td>cm0</td><td>cm3</td><td>cm6</td>
+    <td>cm0</td><td>cm1</td><td>cm2</td>
   </tr>
   <tr>
-    <td>cm1</td><td>cm4</td><td>cm7</td>
+    <td>cm3</td><td>cm4</td><td>cm5</td>
   </tr>
   <tr>
-    <td>cm2</td><td>cm5</td><td>cm8</td>
+    <td>cm6</td><td>cm7</td><td>cm8</td>
   </tr>
   </tr>
     <td>t0</td><td>t1</td><td>t2</td>
@@ -174,13 +174,13 @@ At this stage the matrix is ready for its final modification, the introduction o
 
 <table>
   <tr>
-    <td>cm0</td><td>cm3</td><td>cm6</td><td>0</td>
+    <td>cm0</td><td>cm1</td><td>cm2</td><td>0</td>
   </tr>
   <tr>
-    <td>cm1</td><td>cm4</td><td>cm7</td><td>0</td>
+    <td>cm3</td><td>cm4</td><td>cm5</td><td>0</td>
   </tr>
   <tr>
-    <td>cm2</td><td>cm5</td><td>cm8</td><td>1</td>
+    <td>cm6</td><td>cm7</td><td>cm8</td><td>1</td>
   </tr>
   </tr>
     <td>t0</td><td>t1</td><td>t2</td><td>0</td>
