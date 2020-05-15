@@ -1,6 +1,6 @@
 # Coordinate Systems
 ## OpenCV 
-OpenCV is often dealing with two dimensional images which are represented by matrices of pixels, where the first pixel is the one located at the top left of the image and is referred to using the coordinate `(0, 0)` `(x=0, y=0)`. Every subsequent pixel has a coordinate `(x, y)` where the value of _x_ symbolizes the horizontal position of the pixel and _y_ symbolizes the vertical position of the pixel. For any image we can define a coordinate system which contains all of its pixels ranging from `(0, 0)` to `(imageWidth, imageHeight)`.
+OpenCV is often dealing with two dimensional images which are represented by matrices of pixels, where the first pixel is the one located at the top left of the image and is referred to using the coordinate `(0, 0)` `(x=0, y=0)`. Every subsequent pixel has a coordinate `(x, y)` where the value of _x_ symbolizes the horizontal position of the pixel and _y_ symbolizes the vertical position of the pixel. For any image we can define a coordinate system which contains all of its pixels ranging from `(0, 0)` to `(imageWidth - 1, imageHeight - 1)`.
 
 In this 2D coordinate system, the _x_ or horizontal dimension increases in value towards the right. In the case of the _y_ or vertical dimension the value increases towards the bottom.
 
